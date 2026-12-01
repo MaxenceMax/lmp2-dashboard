@@ -24,6 +24,9 @@ de ce format et des zones mortes (Dynamic Island, barre d'accueil).
 3. Appliquer au dossier `dash-max-lmp2/`, puis reconstruire `dash-max-lmp2.simhubdash` : c'est une
    archive zip du dossier `dash-max-lmp2/`.
 
+L'écran d'accueil et l'animation de démarrage (surcouches IGN OFF, IGN ON, ENGINE START) se
+régénèrent avec `python3 scripts/ecran_accueil.py` : retoucher le script plutôt que le `.djson`.
+
 SimHub est un logiciel Windows. Sur le Mac, rien ne s'y teste : les `.djson` se modifient par script
 et se contrôlent sur l'aperçu, puis le pilote importe le `.simhubdash` sur son PC. Dire clairement
 ce qui n'a pas été vu dans SimHub.

@@ -35,4 +35,14 @@ Ces points n'ont pas pu être testés sans SimHub :
 - [ ] **Pression** : la valeur s'affiche en petit à côté de PRESS, dans l'unité choisie dans SimHub.
 - [ ] **Croix** : bien centrée entre les quatre roues, rien ne touche les lignes.
 
+## 5. Vérifier l'écran d'accueil et le démarrage
+
+- [ ] **Contact coupé** : LMP2, le circuit, la séance et les températures, PRESS IGNITION qui clignote.
+- [ ] **Contact mis** : LED et rampe s'allument un court instant (auto-test), puis PRESS START.
+- [ ] **Démarrage** : la rampe et les LED montent, flashent deux fois, puis l'écran s'ouvre en deux
+      sur le dashboard. Si rien ne bouge, l'animation en JavaScript n'est pas prise en compte.
+- [ ] **Fluidité** : l'animation ne saccade pas sur l'iPhone (sinon, réduire le nombre de lamelles
+      dans `scripts/ecran_accueil.py`).
+- [ ] **Régime moteur** : l'écran PRESS START disparaît bien moteur lancé (seuil de 300 tr/min).
+
 Noter ce qui ne va pas (une photo de l'iPhone aide) pour corriger depuis le Mac.

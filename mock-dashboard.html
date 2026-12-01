@@ -17,8 +17,36 @@ html,body{margin:0;height:100%;background:#0c0d10;color:#c9ced8;font:14px/1.4 -a
 #bar button:hover{border-color:#FF8000}#bar button.on{background:#FF8000;color:#000;border-color:#FF8000}
 #bar span{color:#7d8594;flex-basis:100%;text-align:center}
 .shot #bar{display:none}.shot #wrap{left:0;top:0;transform:none!important}
+.boot{position:absolute;left:0;top:0;width:1340px;height:720px;z-index:20;display:none;overflow:hidden}
+.boot>div{position:absolute;display:flex;box-sizing:border-box;white-space:nowrap;align-items:center}
+.boot .cur{top:0;height:720px;width:680px;background:#000}
+.boot .pill{width:250px;height:72px;border-radius:36px;font:bold 30px Oxanium,Arial;justify-content:center}
+.boot .lbl{font:bold 26px Oxanium,Arial;color:#FF8000}
+.boot .val{font:bold 46px Oxanium,Arial;color:#fff}
+.slowblink{animation:bl 1.2s steps(1) infinite}
 </style>
 <div id="wrap"><div class="phone" id="phone"><div class="island"></div><div class="d">
+<div class="boot" id="boot">
+<div class="cur" id="cur-l" style="left:0"></div><div class="cur" id="cur-r" style="left:660px"></div>
+<div id="bt-line" style="left:60px;top:126px;width:640px;height:3px;background:#FF8000"></div>
+<div id="bt-hero" style="left:0;top:0;width:1340px;height:720px">
+  <div id="bt-logo" style="position:absolute;left:52px;top:150px;width:640px;height:250px;font:bold 236px Oxanium,Arial;color:#FF8000;display:flex;align-items:center">LMP2</div>
+</div>
+<div id="bt-info" style="left:0;top:0;width:1340px;height:720px">
+  <div style="position:absolute;left:740px;top:168px;width:3px;height:224px;background:#2a2f3a"></div>
+  <div style="position:absolute;left:770px;top:160px;width:510px;height:60px;display:flex;align-items:center;font:bold 46px Oxanium,Arial;color:#fff">Circuit de la Sarthe</div>
+  <div style="position:absolute;left:770px;top:222px;width:510px;height:50px;display:flex;align-items:center;font:bold 34px Oxanium,Arial;color:#FF8000">RACE</div>
+  <div class="lbl" style="position:absolute;left:770px;top:312px;width:90px;height:70px;display:flex;align-items:center">AIR</div>
+  <div class="val" style="position:absolute;left:850px;top:312px;width:150px;height:70px;display:flex;align-items:center">22°</div>
+  <div class="lbl" style="position:absolute;left:1010px;top:312px;width:110px;height:70px;display:flex;align-items:center">TRACK</div>
+  <div class="val" style="position:absolute;left:1120px;top:312px;width:160px;height:70px;display:flex;align-items:center">29°</div>
+</div>
+<div class="slat" style="left:60.0px;top:536px;width:22px;height:24px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:90.5px;top:535px;width:22px;height:25px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:121.0px;top:534px;width:22px;height:26px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:151.5px;top:533px;width:22px;height:27px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:182.0px;top:532px;width:22px;height:28px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:212.5px;top:531px;width:22px;height:29px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:243.0px;top:529px;width:22px;height:31px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:273.5px;top:527px;width:22px;height:33px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:304.0px;top:526px;width:22px;height:34px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:334.5px;top:524px;width:22px;height:36px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:365.0px;top:522px;width:22px;height:38px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:395.5px;top:520px;width:22px;height:40px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:426.0px;top:518px;width:22px;height:42px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:456.5px;top:515px;width:22px;height:45px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:487.0px;top:513px;width:22px;height:47px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:517.5px;top:511px;width:22px;height:49px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:548.0px;top:508px;width:22px;height:52px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:578.5px;top:506px;width:22px;height:54px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:609.0px;top:503px;width:22px;height:57px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:639.5px;top:501px;width:22px;height:59px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:670.0px;top:498px;width:22px;height:62px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:700.5px;top:496px;width:22px;height:64px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:731.0px;top:493px;width:22px;height:67px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:761.5px;top:490px;width:22px;height:70px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:792.0px;top:487px;width:22px;height:73px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:822.5px;top:484px;width:22px;height:76px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:853.0px;top:482px;width:22px;height:78px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:883.5px;top:479px;width:22px;height:81px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:914.0px;top:476px;width:22px;height:84px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:944.5px;top:473px;width:22px;height:87px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:975.0px;top:470px;width:22px;height:90px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:1005.5px;top:466px;width:22px;height:94px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:1036.0px;top:463px;width:22px;height:97px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:1066.5px;top:460px;width:22px;height:100px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:1097.0px;top:457px;width:22px;height:103px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:1127.5px;top:453px;width:22px;height:107px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:1158.0px;top:450px;width:22px;height:110px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:1188.5px;top:447px;width:22px;height:113px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:1219.0px;top:443px;width:22px;height:117px;border-radius:3px;background:#1c2029"></div><div class="slat" style="left:1249.5px;top:440px;width:22px;height:120px;border-radius:3px;background:#1c2029"></div>
+<div class="pill" id="bt-ign" style="left:60px;top:604px">IGNITION</div>
+<div class="pill" id="bt-eng" style="left:330px;top:604px">ENGINE</div>
+<div id="bt-msg" style="left:640px;top:596px;width:640px;height:88px;font:bold 62px Oxanium,Arial;color:#fff;justify-content:flex-end">PRESS IGNITION</div>
+</div>
+
 <div style="left:40px;top:126px;width:1260px;height:3px;background:rgba(255,128,0,1.000);"></div>
 <div style="left:0px;top:142px;width:470px;height:36px;background:rgba(255,255,255,0.000);font:bold 28px Oxanium,Arial;color:rgba(255,128,0,1.000);align-items:center;justify-content:center;">LAPTIME</div>
 <div style="left:0px;top:300px;width:470px;height:36px;background:rgba(255,255,255,0.000);font:bold 28px Oxanium,Arial;color:rgba(255,128,0,1.000);align-items:center;justify-content:center;">DELTA</div>
@@ -234,7 +262,7 @@ html,body{margin:0;height:100%;background:#0c0d10;color:#c9ced8;font:14px/1.4 -a
 <div class="tog flag" data-t="r" style="left:0px;top:0px;width:1340px;height:720px;background:rgba(255,255,255,0.000);border:solid rgba(255,0,0,1.000);border-width:12px 20px 20px 20px;"></div>
 </div></div></div>
 <div id="bar">
-<button id="b-wear">Pneus usés</button><button id="b-pause">Pause</button><button id="b-page">Page droite ▸</button><button id="b-lap">Page chrono ▸</button>
+<button id="b-ign-off">Contact coupé</button><button id="b-ign-on">Contact mis</button><button id="b-start">Démarrage moteur</button><button id="b-wear">Pneus usés</button><button id="b-pause">Pause</button><button id="b-page">Page droite ▸</button><button id="b-lap">Page chrono ▸</button>
 <button id="b-fy">Drapeau jaune</button><button id="b-fcy">Neutralisation</button><button id="b-fr">Drapeau rouge</button><button id="b-fb">Drapeau bleu</button><button id="b-fuel">Carburant bas</button>
 <button id="b-tc">TC +</button><button id="b-pit">Pit limiter</button><button id="b-frame" class="on">Cadre iPhone 17</button>
 <span>Simulation, valeurs fictives. Un clic sur la colonne de droite ou sur le chrono change aussi de page.</span>
@@ -306,7 +334,7 @@ function step(dt){
   [110,-70,260].forEach((o,i)=>{const q=trk.getPointAtLength(((s+o+T*(i-1)*3)%LEN+LEN)%LEN);opp[i].setAttribute('cx',q.x);opp[i].setAttribute('cy',q.y)});
 }
 let last=performance.now();
-function loop(now){let dt=Math.min(1,(now-last)/1000);last=now;if(!paused)for(;dt>1e-4;dt-=.02)step(Math.min(.02,dt));requestAnimationFrame(loop)}
+function loop(now){let dt=Math.min(1,(now-last)/1000);last=now;const d0=dt;if(!paused&&(ign==='run'||ign==='start'))for(;dt>1e-4;dt-=.02)step(Math.min(.02,dt));renderBoot(paused?0:d0);requestAnimationFrame(loop)}
 step(0);requestAnimationFrame(loop);
 const B=id=>document.getElementById(id);
 B('b-pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Lecture':'Pause';e.target.classList.toggle('on',paused)};
@@ -316,6 +344,48 @@ B('b-lap').onclick=()=>document.querySelector('.hit[data-w="L"]').click();
 function flags(){show(tog('flag','y'),(fy||fcy)&&!fr);show(tog('flag','yt'),fy&&!fcy&&!fr);show(tog('flag','fcy'),fcy&&!fr);B('b-fcy').classList.toggle('on',fcy);show(tog('flag','r'),fr);show(tog('flag','b'),fb);B('b-fy').classList.toggle('on',fy);B('b-fr').classList.toggle('on',fr);B('b-fb').classList.toggle('on',fb)}
 B('b-fy').onclick=()=>{fy=!fy;flags()};B('b-fcy').onclick=()=>{fcy=!fcy;flags()};B('b-fr').onclick=()=>{fr=!fr;flags()};B('b-fb').onclick=()=>{fb=!fb;flags()};
 B('b-fuel').onclick=e=>{const low=fuel>10;fuel=low?5.2:58;e.target.classList.toggle('on',low);if(paused)step(0)};
+
+// ---- Écran d'accueil et animation de démarrage ----
+const boot=B('boot'),bLeds=[],slat=all('.slat'),NS=slat.length;
+for(let i=1;i<=10;i++){bLeds.push(all('.led[data-n="'+i+'"]').map(e=>{const c=e.cloneNode();c.style.position='absolute';boot.appendChild(c);return c}))}
+const ZC=i=>i<NS*.2?'#2EE66B':i<NS*.7?'#FF2D2D':'#1FA2FF', LC=i=>i<2?0:i<7?1:2;
+let ign='run',bootT=0;
+const PILL={off:'background:#1c2029;color:#fff;border:3px solid #3b4250',on:'background:#2EE66B;color:#000;border:3px solid #2EE66B',wait:'background:#000;color:#FF8000;border:3px solid #FF8000'};
+const pill=(id,st)=>B(id).style.cssText+=';'+PILL[st];
+const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3), easeIn=x=>x<=0?0:x>=1?1:x*x*x;
+function ledLevel(n,dim){bLeds.forEach((g,i)=>g.forEach(e=>{e.style.visibility='visible';e.style.opacity=i<n?1:(dim?.14:0)}))}
+function slatLevel(n){slat.forEach((e,i)=>e.style.background=i<n?ZC(i):'#1c2029')}
+function resetBoot(){B('cur-l').style.left='0px';B('cur-r').style.left='660px';B('bt-line').style.width='640px';B('bt-line').style.left='60px';
+  B('bt-hero').style.transform='none';B('bt-info').style.transform='none';['bt-hero','bt-info','bt-ign','bt-eng','bt-msg','bt-line'].forEach(id=>B(id).style.visibility='visible');slat.forEach(e=>e.style.visibility='visible')}
+function renderBoot(dt){
+  if(ign==='run'){boot.style.display='none';return}
+  boot.style.display='block';bootT+=dt*1000;const t=bootT,msg=B('bt-msg');
+  if(ign==='off'){resetBoot();msg.textContent='PRESS IGNITION';msg.className='slowblink';pill('bt-ign','wait');pill('bt-eng','off');ledLevel(0,true);slatLevel(0);return}
+  if(ign==='on'){resetBoot();msg.textContent='PRESS START';msg.className='slowblink';pill('bt-ign','on');pill('bt-eng','wait');
+    // auto-test à la mise du contact : tout s'allume 400 ms puis s'éteint
+    const test=t<400;ledLevel(test?10:0,true);slatLevel(test?NS:0);return}
+  // ---- démarrage moteur ----
+  msg.className='';msg.textContent='ENGINE ON';pill('bt-ign','on');pill('bt-eng','on');
+  let lvl;                                           // 0..1
+  if(t<700)lvl=ease(t/700);                          // montée en régime
+  else if(t<1100)lvl=1;                              // plein régime, 2 flashs
+  else lvl=1-easeIn((t-1100)/500);                   // retombée
+  const flash=t>=700&&t<1100&&Math.floor((t-700)/100)%2===1;
+  ledLevel(flash?0:Math.round(lvl*10),true);slatLevel(flash?0:Math.round(lvl*NS));
+  // sortie des textes : LMP2 à gauche, infos à droite
+  const o=easeIn((t-1100)/450);B('bt-hero').style.transform='translateX('+(-760*o)+'px)';B('bt-info').style.transform='translateX('+(640*o)+'px)';
+  ['bt-ign','bt-eng','bt-msg'].forEach(id=>B(id).style.visibility=t<1100?'visible':'hidden');
+  slat.forEach(e=>e.style.visibility=t<1600?'visible':'hidden');
+  // trait orange plein écran, puis ouverture du rideau
+  const e=ease((t-1300)/400),line=B('bt-line');line.style.left=(60-20*e)+'px';line.style.width=(640+620*e)+'px';
+  const c=ease((t-1700)/600);B('cur-l').style.left=(-680*c)+'px';B('cur-r').style.left=(660+680*c)+'px';
+  line.style.visibility=t<1900?'visible':'hidden';bLeds.forEach(g=>g.forEach(e=>e.style.visibility=t<1700?'visible':'hidden'));
+  if(t>=2300){ign='run';boot.style.display='none';setIgn()}
+}
+function setIgn(){[['b-ign-off','off'],['b-ign-on','on'],['b-start','start']].forEach(([id,st])=>B(id).classList.toggle('on',ign===st))}
+B('b-ign-off').onclick=()=>{ign='off';bootT=0;setIgn()};
+B('b-ign-on').onclick=()=>{ign='on';bootT=0;setIgn()};
+B('b-start').onclick=()=>{ign='start';bootT=0;mode='acc';g=1;v=20;setIgn()};
 let tcTimer;
 B('b-tc').onclick=()=>{tc=tc%8+1;put('TC#',tc);put('tcpop',tc);show(tog('nt','tc'),true);clearTimeout(tcTimer);tcTimer=setTimeout(()=>show(tog('nt','tc'),false),1000)};
 B('b-pit').onclick=e=>{pit=!pit;e.target.classList.toggle('on',pit);show(tog('nt','pit'),pit);if(!pit)$('pitred').style.visibility='hidden'};
