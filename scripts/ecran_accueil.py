@@ -23,7 +23,7 @@ NS = "SimHub.Plugins.OutputPlugins.GraphicalDash.Models."
 
 ORANGE, WHITE, BLACK = "#FFFF8000", "#FFFFFFFF", "#FF000000"
 GREEN, RED, BLUE = "#FF2EE66B", "#FFFF2D2D", "#FF1FA2FF"
-SLAT_OFF, PILL_OFF, PILL_EDGE, DIVIDER = "#FF1C2029", "#FF1C2029", "#FF3B4250", "#FF2A2F3A"
+SLAT_OFF, DIVIDER = "#FF1C2029", "#FF2A2F3A"
 
 N_SLATS = 40
 ENGINE_ON_RPM = 300  # au-dessus : le moteur tourne
@@ -115,15 +115,6 @@ def slats_on(visible_for):
     return items
 
 
-def pill(name, left, state):
-    edge, fill, ink = {"off": (PILL_EDGE, PILL_OFF, WHITE),
-                       "on": (GREEN, GREEN, BLACK),
-                       "wait": (ORANGE, BLACK, ORANGE)}[state]
-    return layer(name, [rect(name + " bord", left, 604, 250, 72, edge, 36),
-                        rect(name + " fond", left + 3, 607, 244, 66, fill, 33),
-                        text(name + " texte", left, 604, 250, 72, name.split()[-1], 30, ink, 1)])
-
-
 def hero(**left_bind):
     return text("LMP2", 52, 150, 640, 250, "LMP2", 236, ORANGE, 0, **left_bind)
 
@@ -185,7 +176,6 @@ def build(d):
     off_leds, _ = leds(rpm, lambda i: None)
     ign_off = screen(tpl, "IGN OFF", {"Expression": "![EngineIgnitionOn]"}, [
         layer("Accueil", [off_leds, line(), hero(), *info(), slats_off(),
-                          pill("Voyant IGNITION", 60, "wait"), pill("Voyant ENGINE", 330, "off"),
                           text("Consigne", 640, 596, 640, 88, "PRESS IGNITION", 62, WHITE, 2, blink=600)]),
     ])
     ign_off["ScreenId"] = ids.get("IGN OFF", ign_off["ScreenId"])
@@ -196,7 +186,6 @@ def build(d):
     ign_on = screen(tpl, "IGN ON",
                     {"Expression": f"[EngineIgnitionOn] and [Rpms] < {ENGINE_ON_RPM}"}, [
         layer("Accueil", [on_off_leds, line(), hero(), *info(), slats_off(),
-                          pill("Voyant IGNITION", 60, "on"), pill("Voyant ENGINE", 330, "wait"),
                           text("Consigne", 640, 596, 640, 88, "PRESS START", 62, WHITE, 2, blink=600)]),
         layer("Auto-test", [*on_lit, *slats_on(lambda i: None)], Visible=test),
     ])
@@ -220,8 +209,7 @@ def build(d):
         layer("LED", [st_off, *st_lit], Visible=js("return t<1700;")),
         layer("Rampe", [slats_off(), *slats_on(lambda i: js(NIVEAU + f"return !f&&{i}<Math.round(v*{N_SLATS});"))],
               Visible=js("return t<1600;")),
-        layer("Voyants", [pill("Voyant IGNITION", 60, "on"), pill("Voyant ENGINE", 330, "on"),
-                          text("Consigne", 640, 596, 640, 88, "ENGINE ON", 62, WHITE, 2)],
+        layer("Message", [text("Consigne", 640, 596, 640, 88, "ENGINE ON", 62, WHITE, 2)],
               Visible=js("return t<1100;")),
     ], background="#00000000")
     start["ScreenId"] = ids.get("ENGINE START", str(uuid.uuid4()))
