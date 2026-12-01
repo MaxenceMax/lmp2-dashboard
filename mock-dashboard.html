@@ -7,6 +7,10 @@ html,body{margin:0;height:100%;background:#0c0d10;color:#c9ced8;font:14px/1.4 -a
 .phone{position:relative;width:1565px;height:720px;border-radius:108px;background:#000;overflow:hidden;box-shadow:0 0 0 14px #17191e,0 0 0 17px #3b3f48}
 .phone.bare{border-radius:0;box-shadow:none;width:1340px}
 .phone.bare .island{display:none}.phone.bare .d{left:0}
+/* Galaxy A55 en paysage : 2340×1080 (2,17:1) ramené à 720 px de haut, poinçon de caméra à gauche */
+.phone.a55{width:1560px;border-radius:48px;box-shadow:0 0 0 10px #17191e,0 0 0 12px #3b3f48}
+.phone.a55 .island{left:22px;width:36px;height:36px;margin-top:-18px;border-radius:50%}
+.phone.a55 .d{left:110px}
 .island{position:absolute;left:22px;top:50%;width:64px;height:224px;margin-top:-112px;border-radius:32px;background:#0b0b0d;box-shadow:0 0 0 1px #16171b}
 .d{position:absolute;left:112px;top:0;width:1340px;height:720px;background:#000;overflow:hidden}
 .d>div{position:absolute;display:flex;box-sizing:border-box;white-space:nowrap}
@@ -261,7 +265,7 @@ html,body{margin:0;height:100%;background:#0c0d10;color:#c9ced8;font:14px/1.4 -a
 <div id="bar">
 <button id="b-ign-off">Contact coupé</button><button id="b-ign-on">Contact mis</button><button id="b-start">Démarrage moteur</button><button id="b-wear">Pneus usés</button><button id="b-pause">Pause</button><button id="b-page">Page droite ▸</button><button id="b-lap">Page chrono ▸</button>
 <button id="b-fy">Drapeau jaune</button><button id="b-fcy">Neutralisation</button><button id="b-fr">Drapeau rouge</button><button id="b-fb">Drapeau bleu</button><button id="b-fuel">Carburant bas</button>
-<button id="b-tc">TC +</button><button id="b-pit">Pit limiter</button><button id="b-frame" class="on">Cadre iPhone 17</button>
+<button id="b-tc">TC +</button><button id="b-pit">Pit limiter</button><button id="b-frame" class="on">Appareil : iPhone 17</button>
 <span>Simulation, valeurs fictives. Un clic sur la colonne de droite ou sur le chrono change aussi de page.</span>
 </div>
 <script>
@@ -386,13 +390,17 @@ B('b-start').onclick=()=>{ign='start';bootT=0;mode='acc';g=1;v=20;setIgn()};
 let tcTimer;
 B('b-tc').onclick=()=>{tc=tc%8+1;put('TC#',tc);put('tcpop',tc);show(tog('nt','tc'),true);clearTimeout(tcTimer);tcTimer=setTimeout(()=>show(tog('nt','tc'),false),1000)};
 B('b-pit').onclick=e=>{pit=!pit;e.target.classList.toggle('on',pit);show(tog('nt','pit'),pit);if(!pit)$('pitred').style.visibility='hidden'};
-B('b-frame').onclick=e=>{const b=B('phone').classList.toggle('bare');e.target.classList.toggle('on',!b);fit()};
+const DEV=[['iphone','iPhone 17'],['a55','Galaxy A55'],['bare','sans cadre']];let dev=0;
+function setDev(i){dev=i;const ph=B('phone');ph.classList.remove('a55','bare');if(DEV[i][0]!=='iphone')ph.classList.add(DEV[i][0]);
+  const b=B('b-frame');b.textContent='Appareil : '+DEV[i][1];b.classList.toggle('on',DEV[i][0]!=='bare');fit()}
+B('b-frame').onclick=()=>setDev((dev+1)%DEV.length);
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();B('b-pause').click()}});
 function fit(){const ph=B('phone'),w=ph.offsetWidth+90,h=ph.offsetHeight+60,k=Math.min(innerWidth/w,(innerHeight-B('bar').offsetHeight-30)/h);
   B('wrap').style.transform='scale('+k+') translate(-50%,0)';}
 addEventListener('resize',fit);fit();
 const HP=new Set(location.hash.slice(1).split('&'));
 if(HP.has('shot')){B('phone').classList.add('bare');document.body.classList.add('shot')}
+if(HP.has('a55'))setDev(1);
 for(let i=1;i<9;i++)if(HP.has('p'+i))setPage('T',i);
 if(HP.has('demo')){v=168;g=3;paused=true;step(0)}
 if(HP.has('fy')){fy=true;flags()}if(HP.has('fcy')){fcy=true;flags()}if(HP.has('fr')){fr=true;flags()}if(HP.has('fb')){fb=true;flags()}if(HP.has('low'))B('b-fuel').click();if(HP.has('pit'))B('b-pit').click();if(HP.has('tc'))B('b-tc').click();

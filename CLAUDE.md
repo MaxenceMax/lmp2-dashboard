@@ -8,6 +8,11 @@ Sur l'iPhone 17 du pilote, en paysage, pendant qu'il conduit. Son écran (≈ 2,
 large que le canevas d'origine (1200×720, soit 1,67:1) : toute retouche de mise en page tient compte
 de ce format et des zones mortes (Dynamic Island, barre d'accueil).
 
+Il peut aussi s'afficher sur un Samsung Galaxy A55 (2340×1080, même format ≈ 2,17:1, poinçon de
+caméra sur le bord gauche en paysage). Un seul dashboard sert aux deux : SimHub le centre, et les
+zones mortes tombent dans les bandes noires latérales. Le mock bascule d'un appareil à l'autre
+(bouton « Appareil », ou `#a55` dans l'adresse).
+
 ## Ce que le pilote attend
 
 - **La lisibilité d'abord**, l'esthétique ensuite : l'information doit se trouver d'un coup d'œil.
