@@ -28,6 +28,10 @@ SLAT_OFF, DIVIDER = "#FF1C2029", "#FF2A2F3A"
 N_SLATS = 40
 ENGINE_ON_RPM = 300  # au-dessus : le moteur tourne
 
+# Élargissement horizontal (1 pour le dashboard de base ; 1560/1340 pour la variante Galaxy A55).
+# Toutes les positions et largeurs horizontales, y compris celles calculées par l'animation, en dépendent.
+SX = 1.0
+
 # --- temps écoulé dans la surcouche (ms), propre à chaque formule -------------
 # Chaque formule SimHub a son propre `root`. Elle n'est évaluée que pendant que la
 # surcouche est affichée : une pause de plus de 500 ms remet donc le chrono à zéro.
@@ -47,13 +51,18 @@ def js(body):
     return {"Formula": {"JSExt": 0, "Interpreter": 1, "Expression": CHRONO + body}, "Mode": 2}
 
 
+def px(expr, pre=""):
+    """Position ou largeur horizontale animée : expression JS en px du canevas 1340, élargie de SX."""
+    return js(pre + f"return ({expr})*{SX!r};")
+
+
 def ncalc(expr):
     return {"Formula": {"Expression": expr}, "Mode": 2}
 
 
 def base(name, left, top, width, height):
-    return {"Height": float(height), "Left": float(left), "Top": float(top), "Visible": True,
-            "BlinkPhasisInverted": False, "Width": float(width), "Name": name,
+    return {"Height": float(height), "Left": round(left * SX, 2), "Top": float(top), "Visible": True,
+            "BlinkPhasisInverted": False, "Width": round(width * SX, 2), "Name": name,
             "RenderingSkip": 0, "MinimumRefreshIntervalMS": 0.0}
 
 
@@ -122,7 +131,7 @@ def hero(**left_bind):
 def info(shift=None):
     """Infos de séance. shift : expression JS du décalage horizontal (sortie à droite)."""
     def mv(x):
-        return {"Left": js(f"return {x}+{shift};")} if shift else {}
+        return {"Left": px(f"{x}+{shift}")} if shift else {}
     return [
         rect("Separation", 740, 168, 3, 224, DIVIDER, **mv(740)),
         text("Circuit", 770, 160, 510, 60, "Circuit de la Sarthe", 46, WHITE, 0,
@@ -207,12 +216,12 @@ def build(d):
     rideau = "var c=ez((t-1700)/600);"
     sortie = "ei((t-1100)/450)"
     start = screen(tpl, "ENGINE START", trigger, [
-        rect("Rideau gauche", 0, 0, 680, 720, BLACK, Left=js(rideau + "return -680*c;")),
-        rect("Rideau droit", 660, 0, 680, 720, BLACK, Left=js(rideau + "return 660+680*c;")),
-        line(Left=js("return 60-20*ez((t-1300)/400);"),
-             Width=js("return 640+620*ez((t-1300)/400);"),
+        rect("Rideau gauche", 0, 0, 680, 720, BLACK, Left=px("-680*c", rideau)),
+        rect("Rideau droit", 660, 0, 680, 720, BLACK, Left=px("660+680*c", rideau)),
+        line(Left=px("60-20*ez((t-1300)/400)"),
+             Width=px("640+620*ez((t-1300)/400)"),
              Visible=js("return t<1900;")),
-        hero(Left=js(f"return 52-760*{sortie};")),
+        hero(Left=px(f"52-760*{sortie}")),
         layer("Infos", info(shift=f"640*{sortie}")),
         layer("LED", [st_off, *st_lit], Visible=js("return t<1700;")),
         layer("Rampe", [slats_off(), *slats_on(lambda i: js(NIVEAU + f"return !f&&{i}<Math.round(v*{N_SLATS});"))],

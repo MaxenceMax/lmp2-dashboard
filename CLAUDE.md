@@ -8,10 +8,14 @@ Sur l'iPhone 17 du pilote, en paysage, pendant qu'il conduit. Son écran (≈ 2,
 large que le canevas d'origine (1200×720, soit 1,67:1) : toute retouche de mise en page tient compte
 de ce format et des zones mortes (Dynamic Island, barre d'accueil).
 
-Il peut aussi s'afficher sur un Samsung Galaxy A55 (2340×1080, même format ≈ 2,17:1, poinçon de
-caméra sur le bord gauche en paysage). Un seul dashboard sert aux deux : SimHub le centre, et les
-zones mortes tombent dans les bandes noires latérales. Le mock bascule d'un appareil à l'autre
-(bouton « Appareil », ou `#a55` dans l'adresse).
+Il s'affiche aussi sur un Samsung Galaxy A55 (2340×1080, même format ≈ 2,17:1, poinçon de caméra
+au milieu du bord gauche en paysage). Deux possibilités :
+- le dashboard de base, centré, avec des bandes noires latérales ;
+- la variante pleine largeur `dash-max-lmp2-a55/` (1560×720) : tout est élargi de 1560/1340, sans
+  changer hauteurs ni polices. Elle est **générée** par `python3 scripts/variante_a55.py` depuis
+  `dash-max-lmp2/` : ne jamais la retoucher à la main, retoucher la base puis relancer le script.
+
+Le mock bascule d'un appareil à l'autre (bouton « Appareil », ou `#a55` / `#a55w` dans l'adresse).
 
 ## Ce que le pilote attend
 
@@ -31,6 +35,8 @@ zones mortes tombent dans les bandes noires latérales. Le mock bascule d'un app
 
 L'écran d'accueil et l'animation de démarrage (surcouches IGN OFF, IGN ON, ENGINE START) se
 régénèrent avec `python3 scripts/ecran_accueil.py` : retoucher le script plutôt que le `.djson`.
+Après toute retouche de la base, relancer `python3 scripts/variante_a55.py` pour mettre la variante
+A55 à jour (elle reconstruit aussi `dash-max-lmp2-a55.simhubdash`).
 
 SimHub est un logiciel Windows. Sur le Mac, rien ne s'y teste : les `.djson` se modifient par script
 et se contrôlent sur l'aperçu, puis le pilote importe le `.simhubdash` sur son PC. Dire clairement

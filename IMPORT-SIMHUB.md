@@ -4,8 +4,12 @@
 
 ## 1. Récupérer le fichier
 
-Dans le dépôt à jour (`git pull` sur `develop`), le fichier à importer est
-`dash-max-lmp2.simhubdash`, à la racine.
+Dans le dépôt à jour (`git pull` sur `develop`), deux fichiers sont à la racine :
+
+- `dash-max-lmp2.simhubdash` : pour l'**iPhone 17** ;
+- `dash-max-lmp2-a55.simhubdash` : pour le **Galaxy A55**, en pleine largeur.
+
+Importer les deux : ils apparaissent comme deux dashboards distincts dans SimHub.
 
 ## 2. Importer
 
@@ -21,7 +25,11 @@ La police Oxanium est incluse dans l'archive : rien à installer à part.
 1. PC et iPhone sur le même réseau Wi-Fi.
 2. Sur l'iPhone, ouvrir Safari à l'adresse `http://<IP du PC>:8888`
    (l'adresse exacte est indiquée par SimHub, rubrique accès web / appareils distants).
-3. Choisir `dash-max-lmp2` et passer l'iPhone en paysage.
+3. Choisir le dashboard de l'appareil : `dash-max-lmp2` sur l'iPhone, `dash-max-lmp2-a55` sur le
+   Galaxy A55. Passer le téléphone en paysage.
+4. Sur le A55, si la barre d'adresse de Chrome reste visible, la variante n'occupe plus toute la
+   hauteur : passer Chrome en plein écran (par exemple « Ajouter à l'écran d'accueil », puis lancer
+   depuis l'icône).
 
 ## 4. Vérifier en piste (page TYRES)
 

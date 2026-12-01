@@ -11,6 +11,9 @@ html,body{margin:0;height:100%;background:#0c0d10;color:#c9ced8;font:14px/1.4 -a
 .phone.a55{width:1560px;border-radius:48px;box-shadow:0 0 0 10px #17191e,0 0 0 12px #3b3f48}
 .phone.a55 .island{left:22px;width:36px;height:36px;margin-top:-18px;border-radius:50%}
 .phone.a55 .d{left:110px}
+.phone.a55w{width:1560px;border-radius:48px;box-shadow:0 0 0 10px #17191e,0 0 0 12px #3b3f48}
+.phone.a55w .island{left:22px;width:36px;height:36px;margin-top:-18px;border-radius:50%;z-index:30}
+.phone.a55w .d{left:0;width:1560px}
 .island{position:absolute;left:22px;top:50%;width:64px;height:224px;margin-top:-112px;border-radius:32px;background:#0b0b0d;box-shadow:0 0 0 1px #16171b}
 .d{position:absolute;left:112px;top:0;width:1340px;height:720px;background:#000;overflow:hidden}
 .d>div{position:absolute;display:flex;box-sizing:border-box;white-space:nowrap}
@@ -350,13 +353,13 @@ B('b-fuel').onclick=e=>{const low=fuel>10;fuel=low?5.2:58;e.target.classList.tog
 const boot=B('boot'),bLeds=[],slat=all('.slat'),NS=slat.length;
 for(let i=1;i<=10;i++){bLeds.push(all('.led[data-n="'+i+'"]').map(e=>{const c=e.cloneNode();c.style.position='absolute';boot.appendChild(c);return c}))}
 const ZC=i=>i<NS*.2?'#2EE66B':i<NS*.7?'#FF2D2D':'#1FA2FF', LC=i=>i<2?0:i<7?1:2;
-let ign='run',bootT=0;
+let ign='run',bootT=0,K=1;
 
 
 const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3), easeIn=x=>x<=0?0:x>=1?1:x*x*x;
 function ledLevel(n,dim){bLeds.forEach((g,i)=>g.forEach(e=>{e.style.visibility='visible';e.style.opacity=i<n?1:(dim?.14:0)}))}
 function slatLevel(n){slat.forEach((e,i)=>e.style.background=i<n?ZC(i):'#1c2029')}
-function resetBoot(){B('cur-l').style.left='0px';B('cur-r').style.left='660px';B('bt-line').style.width='640px';B('bt-line').style.left='60px';
+function resetBoot(){B('cur-l').style.left='0px';B('cur-r').style.left=660*K+'px';B('bt-line').style.width=640*K+'px';B('bt-line').style.left=60*K+'px';
   B('bt-hero').style.transform='none';B('bt-info').style.transform='none';['bt-hero','bt-info','bt-msg','bt-line'].forEach(id=>B(id).style.visibility='visible');slat.forEach(e=>e.style.visibility='visible')}
 function renderBoot(dt){
   if(ign==='run'){boot.style.display='none';return}
@@ -374,12 +377,12 @@ function renderBoot(dt){
   const flash=t>=700&&t<1100&&Math.floor((t-700)/100)%2===1;
   ledLevel(flash?0:Math.round(lvl*10),true);slatLevel(flash?0:Math.round(lvl*NS));
   // sortie des textes : LMP2 à gauche, infos à droite
-  const o=easeIn((t-1100)/450);B('bt-hero').style.transform='translateX('+(-760*o)+'px)';B('bt-info').style.transform='translateX('+(640*o)+'px)';
+  const o=easeIn((t-1100)/450);B('bt-hero').style.transform='translateX('+(-760*o*K)+'px)';B('bt-info').style.transform='translateX('+(640*o*K)+'px)';
   ['bt-msg'].forEach(id=>B(id).style.visibility=t<1100?'visible':'hidden');
   slat.forEach(e=>e.style.visibility=t<1600?'visible':'hidden');
   // trait orange plein écran, puis ouverture du rideau
-  const e=ease((t-1300)/400),line=B('bt-line');line.style.left=(60-20*e)+'px';line.style.width=(640+620*e)+'px';
-  const c=ease((t-1700)/600);B('cur-l').style.left=(-680*c)+'px';B('cur-r').style.left=(660+680*c)+'px';
+  const e=ease((t-1300)/400),line=B('bt-line');line.style.left=(60-20*e)*K+'px';line.style.width=(640+620*e)*K+'px';
+  const c=ease((t-1700)/600);B('cur-l').style.left=(-680*c*K)+'px';B('cur-r').style.left=(660+680*c)*K+'px';
   line.style.visibility=t<1900?'visible':'hidden';bLeds.forEach(g=>g.forEach(e=>e.style.visibility=t<1700?'visible':'hidden'));
   if(t>=2300){ign='run';boot.style.display='none';setIgn()}
 }
@@ -390,8 +393,13 @@ B('b-start').onclick=()=>{ign='start';bootT=0;mode='acc';g=1;v=20;setIgn()};
 let tcTimer;
 B('b-tc').onclick=()=>{tc=tc%8+1;put('TC#',tc);put('tcpop',tc);show(tog('nt','tc'),true);clearTimeout(tcTimer);tcTimer=setTimeout(()=>show(tog('nt','tc'),false),1000)};
 B('b-pit').onclick=e=>{pit=!pit;e.target.classList.toggle('on',pit);show(tog('nt','pit'),pit);if(!pit)$('pitred').style.visibility='hidden'};
-const DEV=[['iphone','iPhone 17'],['a55','Galaxy A55'],['bare','sans cadre']];let dev=0;
-function setDev(i){dev=i;const ph=B('phone');ph.classList.remove('a55','bare');if(DEV[i][0]!=='iphone')ph.classList.add(DEV[i][0]);
+const DEV=[['iphone','iPhone 17'],['a55','Galaxy A55'],['a55w','Galaxy A55 pleine largeur'],['bare','sans cadre']];let dev=0;
+function widen(k){K=k;document.querySelectorAll('.d [style]').forEach(e=>{const st=e.style;if(!st.left.endsWith('px'))return;
+  if(e.dataset.l0===undefined){e.dataset.l0=parseFloat(st.left);e.dataset.w0=st.width.endsWith('px')?parseFloat(st.width):''}
+  st.left=(+e.dataset.l0*k)+'px';if(e.dataset.w0!=='')st.width=(+e.dataset.w0*k)+'px'});
+  all('.boot .cur').forEach(c=>c.style.width=680*k+'px');B('boot').style.width=1340*k+'px';
+  const m=B('map');m.setAttribute('width',440*k);}
+function setDev(i){dev=i;const ph=B('phone');ph.classList.remove('a55','a55w','bare');widen(DEV[i][0]==='a55w'?1560/1340:1);if(DEV[i][0]!=='iphone')ph.classList.add(DEV[i][0]);
   const b=B('b-frame');b.textContent='Appareil : '+DEV[i][1];b.classList.toggle('on',DEV[i][0]!=='bare');fit()}
 B('b-frame').onclick=()=>setDev((dev+1)%DEV.length);
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();B('b-pause').click()}});
@@ -400,7 +408,7 @@ function fit(){const ph=B('phone'),w=ph.offsetWidth+90,h=ph.offsetHeight+60,k=Ma
 addEventListener('resize',fit);fit();
 const HP=new Set(location.hash.slice(1).split('&'));
 if(HP.has('shot')){B('phone').classList.add('bare');document.body.classList.add('shot')}
-if(HP.has('a55'))setDev(1);
+if(HP.has('a55'))setDev(1);if(HP.has('a55w'))setDev(2);
 for(let i=1;i<9;i++)if(HP.has('p'+i))setPage('T',i);
 if(HP.has('demo')){v=168;g=3;paused=true;step(0)}
 if(HP.has('fy')){fy=true;flags()}if(HP.has('fcy')){fcy=true;flags()}if(HP.has('fr')){fr=true;flags()}if(HP.has('fb')){fb=true;flags()}if(HP.has('low'))B('b-fuel').click();if(HP.has('pit'))B('b-pit').click();if(HP.has('tc'))B('b-tc').click();
