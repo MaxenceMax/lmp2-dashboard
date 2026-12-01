@@ -138,6 +138,12 @@ def info(shift=None):
     ]
 
 
+def fond():
+    """Fond noir opaque : SimHub ne peint pas la couleur de fond d'une surcouche, il faut un
+    rectangle plein écran pour cacher le dashboard de course qui tourne en dessous."""
+    return rect("Fond", 0, 0, 1340, 720, BLACK)
+
+
 def line(**bind):
     return rect("Trait", 60, 126, 640, 3, ORANGE, **bind)
 
@@ -175,6 +181,7 @@ def build(d):
     # IGN OFF : contact coupé
     off_leds, _ = leds(rpm, lambda i: None)
     ign_off = screen(tpl, "IGN OFF", {"Expression": "![EngineIgnitionOn]"}, [
+        fond(),
         layer("Accueil", [off_leds, line(), hero(), *info(), slats_off(),
                           text("Consigne", 640, 596, 640, 88, "PRESS IGNITION", 62, WHITE, 2, blink=600)]),
     ])
@@ -185,6 +192,7 @@ def build(d):
     on_off_leds, on_lit = leds(rpm, lambda i: None)
     ign_on = screen(tpl, "IGN ON",
                     {"Expression": f"[EngineIgnitionOn] and [Rpms] < {ENGINE_ON_RPM}"}, [
+        fond(),
         layer("Accueil", [on_off_leds, line(), hero(), *info(), slats_off(),
                           text("Consigne", 640, 596, 640, 88, "PRESS START", 62, WHITE, 2, blink=600)]),
         layer("Auto-test", [*on_lit, *slats_on(lambda i: None)], Visible=test),
