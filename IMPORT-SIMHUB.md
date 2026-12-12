@@ -53,4 +53,14 @@ Ces points n'ont pas pu être testés sans SimHub :
       dans `scripts/ecran_accueil.py`).
 - [ ] **Régime moteur** : l'écran PRESS START disparaît bien moteur lancé (seuil de 300 tr/min).
 
+## 6. Vérifier en hypercar
+
+- [ ] **En LMP2 ou GT3** : la page principale de droite ne change pas (FUEL MARGIN, OIL, WATER).
+- [ ] **En hypercar hybride** : BATTERY remplace FUEL MARGIN, avec la charge en % et la jauge, et
+      MARGIN remplace OIL / WATER.
+- [ ] **Badge** : DEPLOY (vert) à l'accélération, REGEN (bleu) au freinage, IDLE sinon.
+- [ ] **Charge** : le pourcentage suit celui affiché par le jeu.
+- [ ] Si rien ne bascule en hypercar, noter le nom de la catégorie affiché par SimHub (propriété
+      `CarClass`) : la détection cherche « hyper » dans ce nom.
+
 Noter ce qui ne va pas (une photo de l'iPhone aide) pour corriger depuis le Mac.

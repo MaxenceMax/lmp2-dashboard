@@ -35,6 +35,8 @@ Le mock bascule d'un appareil à l'autre (bouton « Appareil », ou `#a55` / `#a
 
 L'écran d'accueil et l'animation de démarrage (surcouches IGN OFF, IGN ON, ENGINE START) se
 régénèrent avec `python3 scripts/ecran_accueil.py` : retoucher le script plutôt que le `.djson`.
+Le bloc hypercar (batterie et badge DEPLOY / REGEN, page principale de droite) se régénère avec
+`python3 scripts/hypercar.py`.
 Après toute retouche de la base, relancer `python3 scripts/variante_a55.py` pour mettre la variante
 A55 à jour (elle reconstruit aussi `dash-max-lmp2-a55.simhubdash`).
 
